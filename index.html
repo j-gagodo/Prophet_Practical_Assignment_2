@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Solar System - Textured</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  </head>
+
+  <body>
+    <a-scene>
+
+      <a-assets>
+        <img id="sunTex" src="texture/2k_sun.jpg" crossorigin="anonymous">
+        <img id="mercuryTex" src="texture/2k_mercury.jpg" crossorigin="anonymous">
+        <img id="venusTex" src="texture/venusTex.jpg" crossorigin="anonymous">
+        <img id="earthTex" src="texture/2k_earth_daymap.jpg" crossorigin="anonymous">
+        <img id="earthNormal" src="texture/2k_earth_normal_map.tif" crossorigin="anonymous">
+        <img id="moonTex" src="texture/2k_moon.jpg" crossorigin="anonymous">
+        <img id="marsTex" src="texture/2k_mars.jpg" crossorigin="anonymous">
+        <img id="jupiterTex" src="texture/2k_jupiter.jpg" crossorigin="anonymous">
+        <img id="saturnTex" src="texture/2k_saturn.jpg" crossorigin="anonymous">
+        <img id="saturnRingTex" src="texture/2k_saturn_ring_alpha.png" crossorigin="anonymous">
+        <img id="neptuneTex" src="texture/2k_neptune.jpg" crossorigin="anonymous">
+        <img id="starsTex" src="texture/2k_stars.jpg" crossorigin="anonymous">
+      </a-assets>
+
+      <a-sky src="#starsTex"></a-sky>
+
+      <a-light type="point" intensity="2.5" distance="100" position="0 0 0"></a-light>
+      <a-light type="ambient" intensity="0.4"></a-light>
+
+      <a-entity scale="1.5 1.5 1.5">
+
+        <a-sphere radius="5" src="#sunTex"
+          material="shader: flat"
+          animation="property: rotation; to: 0 360 0; loop: true; dur: 20000">
+        </a-sphere>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 4000">
+          <a-sphere position="8 0 0" radius="0.4" src="#mercuryTex"></a-sphere>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 7000">
+          <a-sphere position="10 0 0" radius="0.9" src="#venusTex"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 6000">
+          </a-sphere>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 10000">
+          <a-sphere position="12 0 0" radius="1" src="#earthTex"
+            material="normalMap: #earthNormal; normalScale: 1 1"
+            animation="property: rotation; to: 0 360 0; loop: true; dur: 5000">
+
+            <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 2000">
+              <a-sphere position="2 0 0" radius="0.2" src="#moonTex"></a-sphere>
+            </a-entity>
+          </a-sphere>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 15000">
+          <a-sphere position="16 0 0" radius="0.7" src="#marsTex"></a-sphere>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 25000">
+          <a-sphere position="22 0 0" radius="2.5" src="#jupiterTex"></a-sphere>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 35000">
+          <a-entity position="30 0 0">
+            <a-sphere radius="2" src="#saturnTex"></a-sphere>
+            <a-ring src="#saturnRingTex" rotation="-90 0 0" radius-inner="2.3" radius-outer="4.5"
+              material="side:double; transparent:true; opacity: 0.9">
+            </a-ring>
+          </a-entity>
+        </a-entity>
+
+        <a-entity animation="property: rotation; to: 0 360 0; loop: true; dur: 50000">
+          <a-sphere position="38 0 0" radius="1.8" src="#neptuneTex"></a-sphere>
+        </a-entity>
+
+      </a-entity>
+
+      <a-entity camera position="0 30 70" rotation="-25 0 0" look-controls wasd-controls></a-entity>
+
+    </a-scene>
+  </body>
+</html>
